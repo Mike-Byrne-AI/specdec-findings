@@ -467,6 +467,53 @@ main:focus { outline: none; }
 .filters select { max-width: 100%; min-width: 0; }
 section > .col > p.intro, section > .wide > p.intro { overflow-wrap: anywhere; }
 .arc { align-content: start; }
+
+/* decision 31 (2026-12-14): the project's marble, the stone of the sharing cards. Its texture and colours are the
+   tokens --marble and --marble-* that build.py writes after this file from src/card_theme.json, so the pages and
+   the cards cannot drift apart. Screen only: print keeps plain paper. The masthead is a framed panel of the stone,
+   lettered in the theme's inks under the theme's panel wash; the boxes inside it keep the page's tokens. The page
+   shows the stone faintly under a veil of its own --bg, and the boxes keep their surfaces, so the text keeps its
+   contrast in either theme. */
+@media screen {
+  :root { --page-veil: rgba(224,207,172,.9); }
+  :root[data-theme="dark"] { --page-veil: rgba(26,21,17,.88); }
+  body { isolation: isolate; }
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(var(--page-veil), var(--page-veil)), var(--marble) center / cover, var(--bg);
+  }
+  .masthead {
+    margin-top: 28px; padding: clamp(22px, 4vw, 44px);
+    border: 1px solid var(--marble-frame);
+    background: linear-gradient(var(--marble-panel), var(--marble-panel)), var(--marble) center / cover fixed, var(--marble-base);
+    box-shadow: inset 0 0 0 7px var(--marble-frame-inner), 0 16px 40px rgba(20,14,4,.18);
+  }
+  .masthead h1 { color: var(--marble-ink); border-bottom-color: var(--marble-frame); }
+  .masthead .lede { color: var(--marble-ink-2); }
+  /* the page title link in the second ink: the eyebrow ink is 4.38:1 on the darkest stone, under the 4.5:1 its
+     size needs; the second ink is 6.36:1 there. A focus ring on the stone is drawn in the ink, not the accent
+     (the dark theme's accent is 1.05:1 on it) (review, 2026-12-14) */
+  .masthead-page .site-title a { color: var(--marble-ink-2); }
+  .masthead :focus-visible { outline-color: var(--marble-ink); }
+  .masthead-page .site-title a:hover, .masthead-page .site-title a:focus-visible { color: var(--marble-ink); }
+  .masthead .theme-toggle { color: var(--marble-ink-2); border-color: var(--marble-frame); background: var(--marble-panel); }
+  .masthead .theme-toggle:hover, .masthead .theme-toggle:focus-visible { color: var(--marble-ink); border-color: var(--marble-eyebrow); }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --page-veil: rgba(26,21,17,.88); }
+}
+/* the stone is pinned to the window, so the front page's tall masthead shows it at the cards' scale, a clear window
+   onto the stone the page shows faintly; a touch screen (where a pinned background is not kept) shows it once, at
+   that scale, across the masthead's top */
+@media screen and (hover: none) {
+  .masthead { background: linear-gradient(var(--marble-panel), var(--marble-panel)), var(--marble) top center / max(100%, 1200px) auto no-repeat, var(--marble-base); }
+}
+@media screen and (max-width: 560px) {
+  .masthead { margin-top: 16px; padding: 20px 18px; }
+}
+
+/* decision 31: the project's theme from src/card_theme.json, the texture and colours of the sharing cards */
+:root { --marble: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%271200%27%20height%3D%27630%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23e6c04c%27%2F%3E%3Cstop%20offset%3D%270.55%27%20stop-color%3D%27%23d2a733%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23e0b845%27%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%27st%27%20width%3D%271400%27%20height%3D%27260%27%20patternUnits%3D%27userSpaceOnUse%27%20patternTransform%3D%27rotate%28-24%29%27%3E%3Crect%20x%3D%270%27%20y%3D%2710%27%20width%3D%271400%27%20height%3D%272.2%27%20fill%3D%27%23fff8de%27%20fill-opacity%3D%270.85%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%2716%27%20width%3D%271400%27%20height%3D%270.8%27%20fill%3D%27%23fff8de%27%20fill-opacity%3D%270.5%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%2763%27%20width%3D%271400%27%20height%3D%271.2%27%20fill%3D%27%23fff8de%27%20fill-opacity%3D%270.6%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%27118%27%20width%3D%271400%27%20height%3D%273.0%27%20fill%3D%27%23fff8de%27%20fill-opacity%3D%270.9%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%27124%27%20width%3D%271400%27%20height%3D%271.0%27%20fill%3D%27%23fff8de%27%20fill-opacity%3D%270.45%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%27171%27%20width%3D%271400%27%20height%3D%270.8%27%20fill%3D%27%23fff8de%27%20fill-opacity%3D%270.4%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%27214%27%20width%3D%271400%27%20height%3D%271.6%27%20fill%3D%27%23fff8de%27%20fill-opacity%3D%270.7%27%2F%3E%3C%2Fpattern%3E%3ClinearGradient%20id%3D%27calm%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%270%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23fbe7a6%27%20stop-opacity%3D%270.55%27%2F%3E%3Cstop%20offset%3D%270.55%27%20stop-color%3D%27%23fbe7a6%27%20stop-opacity%3D%270.30%27%2F%3E%3Cstop%20offset%3D%270.85%27%20stop-color%3D%27%23fbe7a6%27%20stop-opacity%3D%270%27%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%27gloss%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270.6%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23ffffff%27%20stop-opacity%3D%270.06%27%2F%3E%3Cstop%20offset%3D%270.5%27%20stop-color%3D%27%23ffffff%27%20stop-opacity%3D%270%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cfilter%20id%3D%27cloud%27%20x%3D%270%27%20y%3D%270%27%20width%3D%27100%25%27%20height%3D%27100%25%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.003%200.006%27%20numOctaves%3D%274%27%20seed%3D%274%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%201.0%200%200%200%200%200.92%200%200%200%200%200.62%200.8%200%200%200%20-0.28%27%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%27wh%27%20x%3D%27-20%25%27%20y%3D%27-20%25%27%20width%3D%27140%25%27%20height%3D%27140%25%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.0035%200.006%27%20numOctaves%3D%275%27%20seed%3D%2713%27%20result%3D%27n%27%2F%3E%3CfeDisplacementMap%20in%3D%27SourceGraphic%27%20in2%3D%27n%27%20scale%3D%27230%27%20xChannelSelector%3D%27R%27%20yChannelSelector%3D%27G%27%2F%3E%3CfeGaussianBlur%20stdDeviation%3D%275%27%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%27wt%27%20x%3D%27-20%25%27%20y%3D%27-20%25%27%20width%3D%27140%25%27%20height%3D%27140%25%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.0035%200.006%27%20numOctaves%3D%275%27%20seed%3D%2713%27%20result%3D%27n%27%2F%3E%3CfeDisplacementMap%20in%3D%27SourceGraphic%27%20in2%3D%27n%27%20scale%3D%27230%27%20xChannelSelector%3D%27R%27%20yChannelSelector%3D%27G%27%2F%3E%3CfeGaussianBlur%20stdDeviation%3D%270.6%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23cloud%29%27%2F%3E%3Cg%20opacity%3D%270.35%27%20filter%3D%27url%28%23wh%29%27%3E%3Crect%20x%3D%27-200%27%20y%3D%27-200%27%20width%3D%271600%27%20height%3D%271030%27%20fill%3D%27url%28%23st%29%27%2F%3E%3C%2Fg%3E%3Cg%20opacity%3D%270.75%27%20filter%3D%27url%28%23wt%29%27%3E%3Crect%20x%3D%27-200%27%20y%3D%27-200%27%20width%3D%271600%27%20height%3D%271030%27%20fill%3D%27url%28%23st%29%27%2F%3E%3C%2Fg%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27url%28%23calm%29%27%2F%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27url%28%23gloss%29%27%2F%3E%3C%2Fsvg%3E"); --marble-base: #d2a733; --marble-frame: rgba(74,50,8,.42); --marble-frame-inner: rgba(74,50,8,.24); --marble-ink: #2a1c04; --marble-ink-2: #46330e; --marble-eyebrow: #6b4705; --marble-panel: rgba(255,246,214,.22); }
 figure svg.chart-narrow .rowlabel { paint-order: stroke; stroke: var(--raised); stroke-width: 3px; stroke-linejoin: round; }
 :root { --body-size: 18px; --heading-weight: 600; }
 @font-face { font-family: "STIX Two Text"; src: url("fonts/STIXTwoText[wght].woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }

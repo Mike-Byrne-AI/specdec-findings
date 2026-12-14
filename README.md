@@ -14,10 +14,11 @@ Read it at https://mike-byrne-ai.github.io/specdec-findings/
 ## What is in this repository
 
 `docs/` holds the built pages as GitHub Pages serves them: seven HTML pages, one stylesheet, one script, the
-sharing card, the icon, and the two self-hosted typefaces with their licences in `docs/fonts/`. The pages are
-written by a generator kept with the private record and not published yet. It reads only the public tree at the
-tag, and it refuses to write when a chip's hex does not match the sha256 of the file the chip names. Its two data
-files were extracted again from a fresh clone of the tag on 2026-10-25 and came out byte for byte the same.
+sharing cards (one for the front page, one for each other reading page), the icon, and the two self-hosted
+typefaces with their licences in `docs/fonts/`. The pages are written by a generator kept with the private record
+and not published yet. It reads only the public tree at the tag, and it refuses to write when a chip's hex does
+not match the sha256 of the file the chip names. Its two data files were extracted again from a fresh clone of the
+tag on 2026-10-25 and came out byte for byte the same.
 
 The pages were built with the help of Claude.
 
